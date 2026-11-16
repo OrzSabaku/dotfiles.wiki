@@ -22,6 +22,11 @@ Spinelのビルドは[GitHub Actions](https://github.com/OrzSabaku/dotfiles/acti
 Spinelは実機で検証した`c1d162f68eb5d38fbc869f63c5615897b82b6243`に固定し、Ubuntu 24.04でビルドします。
 Rubyでのテスト・RuboCop・生成したバイナリでのテストが成功した場合だけ配布ファイルを保存します。
 
+Spinelは必要なコンパイラー・通常版ランタイム・tmpdirだけをビルドし、
+固定リビジョン・Ubuntuの版・CPU・Cコンパイラーの版をキーにキャッシュします。
+完全一致するキャッシュがある回は取得・ビルドを省略します。ビルド直後に保存するため、
+後段のテストが失敗しても次の実行で再利用できます。Rubyのgemとmiseのツールは各セットアップActionのキャッシュを使います。
+
 手動実行ではActionsの成果物を14日間保存します。`scripts-v*`タグで実行した場合はGitHub Releaseにも添付します。
 ローカルのビルドタスクや、chezmoi適用時のダウンロード・インストール処理は設けません。
 
