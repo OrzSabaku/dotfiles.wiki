@@ -1,6 +1,4 @@
-# dotfilesのメモ
-
-READMEに収まらない手順や、あとで調べ直したくないことを残します。
+# Welcom to OrzSabaku/dotfiles Wiki
 
 - [ZshとSheldon](Shell)
 - [NeovimでRubyを書く](Neovim)
