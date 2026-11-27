@@ -1,11 +1,14 @@
 ### 目次
 
 - [Home](Home)
+- [Omarchyの設定・プラグイン](Omarchy)
+- [Fedoraの設定・パッケージ](Fedora)
+- [ツールとパッケージ管理（mise）](Tools-and-Packages)
 - [ZshとSheldon](Shell)
-- [NeovimでRubyを書く](Neovim)
+- [Neovim（Ruby・テンプレート整形）](Neovim)
 - [Rubyスクリプトの開発](Ruby-Development)
+- [AIツール・部分更新設定](AI-Tools)
 - [Fcitx5の設定](Input-Method)
 - [Gitの個人設定と署名](Git)
 - [chezmoi原本の言語判定](Chezmoi-Language-Detection)
-- [Omarchyの設定・プラグイン](Omarchy)
 - [移行時のバックアップ](Backups)

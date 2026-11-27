@@ -19,7 +19,7 @@ Bash専用のrcや関数はZshへ読み込みません。
 | `sheldon/completion-init.zsh` | 補完の設定・compinit・fzfの連携 |
 | `sheldon/omz-aliases.zsh` | Oh My Zshの補助関数・選択したプラグイン |
 
-miseのツール一覧はOSごとに管理します。
+miseのツール一覧は [ツールとパッケージ管理（mise）](Tools-and-Packages) で共通管理します。
 
 ## プラグインを更新する
 

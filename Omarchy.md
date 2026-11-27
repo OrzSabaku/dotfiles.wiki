@@ -24,6 +24,16 @@ Omarchy標準を読み込み、個人設定を追加します。配置対象は 
 - Hyprlandは `hyprctl reload` → `hyprctl configerrors` で確認します。
 - Ghosttyは `ghostty +validate-config` で検証します。
 - シェル設定は新しい端末で確認します。
+- CLIツールと `[bootstrap.packages]` の連携は [ツールとパッケージ管理（mise）](Tools-and-Packages) を参照してください。
+
+## GTK・Evinceの表示設定
+
+[.config/dotfiles/desktop.dconf](https://github.com/OrzSabaku/dotfiles/blob/main/home/dot_config/dotfiles/desktop.dconf) に文字倍率やEvinceの表示設定を置いています（テーマはOmarchy管理のため含めていません）。
+`chezmoi apply` からは自動反映しないため、必要なときに別途読み込みます。
+
+```sh
+dconf load / < ~/.config/dotfiles/desktop.dconf
+```
 
 通知・アイドルのプラグイン本体は別リポジトリで管理します。
 更新後は、ロックされていないデスクトップ端末で `omarchy restart shell` が必要です。
