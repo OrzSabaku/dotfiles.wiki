@@ -36,13 +36,13 @@ git status
 
 1. 新マシンで `chezmoi age-keygen --output=~/.config/chezmoi/key.txt` を実行し，公開鍵を控えます
 2. 既存マシンで `recipients.txt` へ公開鍵を追記し，`chezmoi apply` で配置します
-3. 既存マシンで `chezmoi edit-encrypted ~/.config/git/config.private` を実行して再暗号化し，commit / push します
+3. 既存マシンで `chezmoi edit ~/.config/git/config.private` を実行して再暗号化し，commit / push します
 4. 新マシンで repo を pull し，`chezmoi init`（encryption 有効で設定を生成）→ `chezmoi apply` します
 5. `git config --get user.name` 等で反映を確認し，署名付き commit ができることを確認します
 
 ## 日常運用
 
-- 編集は `chezmoi edit-encrypted ~/.config/git/config.private` で行います．配置先の平文を直接編集しないでください（編集後は `chezmoi apply ~/.config/git/config.private` で再配置します）
+- 編集は `chezmoi edit ~/.config/git/config.private` で行います．配置先の平文を直接編集しないでください（編集後は `chezmoi apply ~/.config/git/config.private` で再配置します）
 - 暗号化を無効化した環境（init で encryption を無効）では対象ファイルは適用されず，既存の平文ファイルも消えません．鍵が無い新規環境でも apply は失敗しません
 - マシンを廃止する場合は recipients から外して再暗号化し，対象マシン側の平文ファイルは手動で削除します
 - 秘密鍵を1台分失っても，他の identity が残っていれば再暗号化で復旧できます．全台分を失った場合は `config.private` を作り直します
