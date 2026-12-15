@@ -1,15 +1,14 @@
 # Gitの個人設定と署名
 
-共有設定は `common/.config/git/config` です。
-名前・メール・署名鍵・認証ヘルパーは、非管理の `~/.config/git/config.private` から読み込みます。
-署名の検証先 `~/.config/git/allowed_signers` も非管理です。両ファイルは権限600にします。
+共有設定は `~/.config/git/config`（chezmoi管理）です。
+名前・メール・署名鍵・認証ヘルパーは `~/.config/git/config.private` から読み込みます。
+このファイルは chezmoi の age 暗号化で管理し（[chezmoiのage暗号化と個人Git設定の共有](Chezmoi-Encryption)）、暗号化が有効な環境では `chezmoi apply` で復号配置されます。両ファイルとも権限600にします。
+署名の検証先 `~/.config/git/allowed_signers` は非管理です。
 
 ## 新しい環境で用意するもの
 
-`common/.config/git/config.private.example` を `~/.config/git/config.private` へコピーし、
-公開用の作者名、GitHubのnoreplyメール、既存SSH鍵の場所を設定します。
-例示ファイルは自動導入しません。既存のグローバル設定に個人情報があれば、導入前に分離します。
-秘密鍵は別途用意し、dotfilesへコピーしません。
+age 暗号化の設定と新しいマシンの追加手順は [chezmoiのage暗号化と個人Git設定の共有](Chezmoi-Encryption) を参照してください。
+SSH秘密鍵そのものは別途用意し、dotfilesへコピーしません。
 
 ```sh
 git config --file ~/.config/git/config.private user.name YOUR_PUBLIC_ALIAS
@@ -23,6 +22,8 @@ GitHub CLIの認証ヘルパーを設定し直す場合も、書き込み先を�
 ```sh
 GIT_CONFIG_GLOBAL="$HOME/.config/git/config.private" gh auth setup-git
 ```
+
+手動で作成・変更した場合は、`chezmoi add --encrypt ~/.config/git/config.private` で暗号化管理下へ戻します。
 
 ## SSH署名を検証する
 
