@@ -54,9 +54,23 @@ git status
 
 ## repo 更新後の既存マシンでの作業
 
-1. repo を pull します
+既存の `config.private` は，暗号化を有効にすると共有設定で置き換わることがあります．切り替える前に，リポジトリ外へ権限 `600` で控えを保存します．
+
+```sh
+(
+    set -e
+    umask 077
+    state="${XDG_STATE_HOME:-$HOME/.local/state}/chezmoi"
+    mkdir -p "$state"
+    backup=$(mktemp -d "$state/git-backup.XXXXXXXX")
+    install -m 600 ~/.config/git/config.private "$backup/config.private"
+    echo "$backup/config.private"
+)
+```
+
+1. バックアップ先を確認してから，repo を pull します．
 2. 暗号化は既定で無効です．鍵を準備したら `chezmoi init --prompt` を実行し，`Enable chezmoi age encryption` に `yes` と答えます．環境やアプリの選択も再度確認されます．
-3. `chezmoi apply` します
+3. `chezmoi diff ~/.config/git/config.private` で差分を確認します．差分には平文が含まれるため，共有しないでください．残したい設定があれば適用を止め，共有する内容を `chezmoi edit ~/.config/git/config.private` で反映します．差分に問題がなければ `chezmoi apply` を実行します．
 4. `git config` の反映と署名を確認します
 
 ## 対象外
