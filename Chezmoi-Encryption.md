@@ -55,7 +55,7 @@ git status
 ## repo 更新後の既存マシンでの作業
 
 1. repo を pull します
-2. `chezmoi init` を実行します（encryption データを追加するためです）
+2. 暗号化は既定で無効です．鍵を準備したら `chezmoi init --prompt` を実行し，`Enable chezmoi age encryption` に `yes` と答えます．環境やアプリの選択も再度確認されます．
 3. `chezmoi apply` します
 4. `git config` の反映と署名を確認します
 
